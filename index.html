@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catchub — Watch. Communicate. Create.</title>
+<link rel="icon" type="image/jpeg" href="images/favicon.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#242424;
+    --grey-1:#5c5c5c;
+    --grey-bg:#e6e6e6;
+    --grey-bg-2:#efefef;
+    --white:#ffffff;
+    --link:#3f8ef7;
+    --orange-a:#f6511d;
+    --orange-b:#ff8a00;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  body{
+    font-family:'Poppins', Arial, sans-serif;
+    color:var(--ink);
+    background:#ffffff;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  img{ max-width:100%; display:block; }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 50px;
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    background:linear-gradient(115deg,#d9d9d9 0%, #eeeeee 45%, #f8f8f8 100%);
+    padding-bottom:90px;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:-1px;
+    height:140px;
+    background:#ffffff;
+    clip-path:polygon(0 100%, 100% 40%, 100% 100%);
+  }
+
+  .hero-inner{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:70px;
+    padding-top:70px;
+    position:relative;
+    z-index:2;
+  }
+
+  .hero-left{ max-width:440px; padding-top:10px; }
+
+  .logo{ width:280px; margin-bottom:38px; }
+
+  .tagline{
+    font-size:26px;
+    font-weight:700;
+    letter-spacing:3px;
+    color:#2b2b2b;
+    margin-bottom:10px;
+  }
+
+  .subtitle{
+    font-size:19px;
+    font-weight:400;
+    color:#4a4a4a;
+    margin-bottom:40px;
+  }
+
+  .store-badges{
+    display:flex;
+    gap:16px;
+  }
+  .store-badges img{ height:52px; width:auto; }
+
+  .hero-right{
+    flex:0 0 auto;
+    max-width:520px;
+  }
+  .hero-right img{ width:100%; }
+
+  /* ============ SHARED SECTION LAYOUT ============ */
+  .feature{
+    position:relative;
+    padding:85px 0;
+  }
+  .feature-inner{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:70px;
+  }
+  .feature-inner.reverse{ flex-direction:row-reverse; }
+
+  .feature-media{ flex:0 0 auto; max-width:400px; width:42%; }
+  .feature-media img{ width:100%; }
+
+  .feature-text{ flex:0 0 auto; max-width:380px; width:38%; text-align:center; }
+
+  .feature-title{
+    font-size:34px;
+    font-weight:700;
+    letter-spacing:8px;
+    color:#242424;
+    margin-bottom:28px;
+  }
+
+  .feature-desc{
+    font-size:19px;
+    line-height:1.65;
+    color:#4a4a4a;
+    font-weight:400;
+  }
+
+  /* ============ CHANNELS SECTION ============ */
+  .section-channels{
+    background:#f2f2f2;
+  }
+  .section-channels .feature-media{ width:44%; max-width:430px; }
+
+  /* ============ MESSAGES SECTION ============ */
+  .section-messages{
+    background:#ffffff;
+  }
+
+  /* ============ IN FUTURE SECTION ============ */
+  .section-future{
+    background:linear-gradient(100deg,#ffffff 0%, #ffffff 55%, #eaeaea 100%);
+    padding:85px 0 70px;
+  }
+  .future-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    gap:70px;
+  }
+  .future-media{ flex:0 0 auto; width:40%; max-width:400px; }
+  .future-media img{ width:100%; }
+
+  .future-right{ flex:0 0 auto; width:42%; max-width:420px; }
+
+  .icon-row{
+    display:flex;
+    justify-content:space-between;
+    gap:14px;
+    margin-bottom:60px;
+  }
+  .icon-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    flex:1;
+  }
+  .icon-circle{
+    width:64px; height:64px;
+    border-radius:50%;
+    border:1px solid #d8d8d8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#ffffff;
+    overflow:hidden;
+  }
+  .icon-sprite{
+    width:64px; height:64px;
+    background-image:url('images/vectors.png');
+    background-repeat:no-repeat;
+    background-size:1104px 153px;
+    background-position:center;
+  }
+  .icon-sprite.i1{ background-position-x:-6px; }
+  .icon-sprite.i2{ background-position-x:-190px; }
+  .icon-sprite.i3{ background-position-x:-374px; }
+  .icon-sprite.i4{ background-position-x:-558px; }
+  .icon-sprite.i5{ background-position-x:-742px; }
+  .icon-sprite.i6{ background-position-x:-926px; }
+  .icon-label{
+    font-size:13px;
+    color:#9a9a9a;
+    letter-spacing:.3px;
+  }
+
+  .future-text{ text-align:center; }
+
+  /* ============ FOOTER ============ */
+  .footer{
+    background:#f2f2f2;
+    text-align:center;
+    padding:80px 20px 50px;
+  }
+  .footer-cta{
+    font-size:22px;
+    color:#2b2b2b;
+    font-weight:500;
+    margin-bottom:26px;
+  }
+  .footer .store-badges{
+    justify-content:center;
+    margin-bottom:46px;
+  }
+  .footer-contact{
+    font-size:17px;
+    color:#4a4a4a;
+    margin-bottom:60px;
+  }
+  .footer-contact a{
+    color:var(--link);
+    text-decoration:none;
+    font-weight:500;
+  }
+  .footer-contact a:hover{ text-decoration:underline; }
+
+  .peratude{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+  }
+  .peratude img{ width:38px; }
+  .peratude span{
+    font-size:12px;
+    letter-spacing:3px;
+    color:#8f8f8f;
+    font-weight:500;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 980px){
+    .wrap{ padding:0 28px; }
+    .hero-inner{ flex-direction:column; text-align:center; padding-top:50px; }
+    .hero-left{ max-width:100%; }
+    .store-badges{ justify-content:center; }
+    .logo{ margin-left:auto; margin-right:auto; }
+    .hero-right{ max-width:80%; margin-top:40px; }
+
+    .feature{ padding:70px 0; }
+    .feature-inner, .feature-inner.reverse{ flex-direction:column; text-align:center; }
+    .feature-media, .feature-text{ width:100%; max-width:420px; }
+
+    .future-top{ flex-direction:column; align-items:center; text-align:center; }
+    .future-media, .future-right{ width:100%; max-width:420px; }
+    .icon-row{ flex-wrap:wrap; }
+    .icon-item{ flex:0 0 30%; }
+  }
+
+  @media (max-width: 560px){
+    .tagline{ font-size:20px; letter-spacing:1.5px; }
+    .subtitle{ font-size:16px; }
+    .feature-title{ font-size:26px; letter-spacing:4px; }
+    .feature-desc{ font-size:16px; }
+    .logo{ width:200px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-left">
+        <img src="images/logo.png" alt="Catchub" class="logo">
+        <div class="tagline">WATCH. COMMUNICATE. CREATE.</div>
+        <div class="subtitle">Everything you need to socialise</div>
+        <div class="store-badges">
+          <img src="images/play_store.png" alt="Available on the Android">
+          <img src="images/app_store.png" alt="Available on the Apple Store">
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="images/top_screens.png" alt="Catchub app screens">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHANNELS ============ -->
+  <section class="feature section-channels">
+    <div class="wrap feature-inner">
+      <div class="feature-media">
+        <img src="images/sec_screens.png" alt="Channels screens">
+      </div>
+      <div class="feature-text">
+        <div class="feature-title">CHANNELS</div>
+        <div class="feature-desc">
+          Enjoy the videos and music you love.<br>
+          Create your own business<br>
+          or entertainment channel.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MESSAGES ============ -->
+  <section class="feature section-messages">
+    <div class="wrap feature-inner reverse">
+      <div class="feature-media">
+        <img src="images/thhh_screens.png" alt="Messages screens">
+      </div>
+      <div class="feature-text">
+        <div class="feature-title">MESSAGES</div>
+        <div class="feature-desc">
+          Communicate seamlessly.<br>
+          Create your own professional<br>
+          or social group chat
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IN FUTURE ============ -->
+  <section class="feature section-future">
+    <div class="wrap future-top">
+      <div class="future-media">
+        <img src="images/for_screens.png" alt="Future feature screens">
+      </div>
+      <div class="future-right">
+        <div class="icon-row">
+          <div class="icon-item"><div class="icon-circle"><div class="icon-sprite i1" role="img" aria-label="Events"></div></div><span class="icon-label">Events</span></div>
+          <div class="icon-item"><div class="icon-circle"><div class="icon-sprite i2" role="img" aria-label="Party"></div></div><span class="icon-label">Party</span></div>
+          <div class="icon-item"><div class="icon-circle"><div class="icon-sprite i3" role="img" aria-label="Metro"></div></div><span class="icon-label">Metro</span></div>
+          <div class="icon-item"><div class="icon-circle"><div class="icon-sprite i4" role="img" aria-label="Jobs"></div></div><span class="icon-label">Jobs</span></div>
+          <div class="icon-item"><div class="icon-circle"><div class="icon-sprite i5" role="img" aria-label="Housing"></div></div><span class="icon-label">Housing</span></div>
+          <div class="icon-item"><div class="icon-circle"><div class="icon-sprite i6" role="img" aria-label="Places"></div></div><span class="icon-label">Places</span></div>
+        </div>
+        <div class="future-text">
+          <div class="feature-title">IN FUTURE</div>
+          <div class="feature-desc">
+            Communicate seamlessly.<br>
+            Create your own professional<br>
+            or social group chat
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-cta">For download click here:</div>
+    <div class="store-badges">
+      <img src="images/play_store.png" alt="Available on the Android">
+      <img src="images/app_store.png" alt="Available on the Apple Store">
+    </div>
+    <div class="footer-contact">Any questions? Feel free to <a href="#">CONTACT US</a></div>
+    <div class="peratude">
+      <img src="images/peratude.png" alt="Peratude">
+      <span>PERATUDE</span>
+    </div>
+  </footer>
+
+</body>
+</html>
